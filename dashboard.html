@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - POS Inventory System</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <rect x="2" y="7" width="20" height="14" rx="2"></rect>
+                    <path d="M16 4V2M8 4V2M2 11h20"></path>
+                </svg>
+                <span>InvenTrack</span>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="#dashboard" class="nav-item active" data-page="dashboard">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <polyline points="12 3 20 7.5 20 16.5 12 21 4 16.5 4 7.5 12 3"></polyline>
+                    <line x1="12" y1="12" x2="20" y2="7.5"></line>
+                    <line x1="12" y1="12" x2="12" y2="21"></line>
+                    <line x1="12" y1="12" x2="4" y2="7.5"></line>
+                </svg>
+                <span>Dashboard</span>
+            </a>
+            <a href="#inventory" class="nav-item" data-page="inventory">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <rect x="2" y="7" width="20" height="14" rx="2"></rect>
+                    <path d="M16 4V2M8 4V2M2 11h20"></path>
+                </svg>
+                <span>Inventory</span>
+            </a>
+            <a href="#pos" class="nav-item" data-page="pos">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <circle cx="12" cy="12" r="1"></circle>
+                    <path d="M4.22 4.22a8 8 0 0 0 0 11.56M19.78 4.22a8 8 0 0 1 0 11.56"></path>
+                    <path d="M9.88 9.88a4 4 0 0 0 0 5.66"></path>
+                </svg>
+                <span>POS Terminal</span>
+            </a>
+            <a href="#suppliers" class="nav-item" data-page="suppliers">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="9" cy="7" r="4"></circle>
+                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                </svg>
+                <span>Suppliers</span>
+            </a>
+            <a href="#payments" class="nav-item" data-page="payments">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect>
+                    <line x1="1" y1="10" x2="23" y2="10"></line>
+                </svg>
+                <span>Payment Terms</span>
+            </a>
+            <a href="#reports" class="nav-item" data-page="reports">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <line x1="12" y1="2" x2="12" y2="22"></line>
+                    <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                </svg>
+                <span>Reports</span>
+            </a>
+            <a href="#alerts" class="nav-item" data-page="alerts">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                    <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                </svg>
+                <span>Alerts</span>
+                <span class="badge" id="alertBadge">3</span>
+            </a>
+            <a href="#settings" class="nav-item" data-page="settings">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <circle cx="12" cy="12" r="3"></circle>
+                    <path d="M12 1v6m0 6v6M4.22 4.22l4.24 4.24m2.98 2.98l4.24 4.24"></path>
+                </svg>
+                <span>Settings</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <button class="btn-logout" id="logoutBtn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <path d="M10 3H6a2 2 0 0 0-2 2v14c0 1.1.9 2 2 2h4"></path>
+                    <polyline points="17 16 21 12 17 8"></polyline>
+                    <line x1="21" y1="12" x2="9" y2="12"></line>
+                </svg>
+                Logout
+            </button>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Top Bar -->
+        <header class="top-bar">
+            <div class="top-bar-left">
+                <button class="toggle-sidebar" id="toggleSidebar">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <line x1="3" y1="12" x2="21" y2="12"></line>
+                        <line x1="3" y1="18" x2="21" y2="18"></line>
+                    </svg>
+                </button>
+                <h1 class="page-title">Dashboard</h1>
+            </div>
+            <div class="top-bar-right">
+                <button class="btn-secondary theme-toggle-btn" id="themeToggle" type="button">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <circle cx="12" cy="12" r="4"></circle>
+                        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+                    </svg>
+                    <span>Light Mode</span>
+                </button>
+                <div class="search-box">
+                    <input type="text" placeholder="Search items, suppliers...">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <path d="m21 21-4.35-4.35"></path>
+                    </svg>
+                </div>
+                <div class="user-profile">
+                    <img src="https://via.placeholder.com/40" alt="User">
+                    <div class="user-info">
+                        <p class="user-name" id="userName">Admin User</p>
+                        <p class="user-role">System Administrator</p>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Page Content Area -->
+        <div class="page-content">
+            <!-- Dashboard Page -->
+            <section id="dashboard-page" class="page active">
+                <div class="dashboard-grid">
+                    <!-- Key Metrics -->
+                    <div class="metrics-row">
+                        <div class="metric-card">
+                            <div class="metric-header">
+                                <h3>Total Inventory</h3>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <rect x="2" y="7" width="20" height="14" rx="2"></rect>
+                                </svg>
+                            </div>
+                            <div class="metric-value" id="totalInventory">0</div>
+                            <p class="metric-label">Items in stock</p>
+                            <div class="metric-chart">
+                                <div class="mini-bar" style="height: 70%;"></div>
+                                <div class="mini-bar" style="height: 85%;"></div>
+                                <div class="mini-bar" style="height: 60%;"></div>
+                                <div class="mini-bar" style="height: 75%;"></div>
+                            </div>
+                        </div>
+
+                        <div class="metric-card">
+                            <div class="metric-header">
+                                <h3>Low Stock Items</h3>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3.05h16.94a2 2 0 0 0 1.71-3.05L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                                    <line x1="12" y1="9" x2="12" y2="13"></line>
+                                    <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                                </svg>
+                            </div>
+                            <div class="metric-value alert" id="lowStockCount">0</div>
+                            <p class="metric-label">Require attention</p>
+                        </div>
+
+                        <div class="metric-card">
+                            <div class="metric-header">
+                                <h3>Expiring Soon</h3>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <circle cx="12" cy="12" r="10"></circle>
+                                    <polyline points="12 6 12 12 16 14"></polyline>
+                                </svg>
+                            </div>
+                            <div class="metric-value warning" id="expiringCount">0</div>
+                            <p class="metric-label">Next 30 days</p>
+                        </div>
+
+                        <div class="metric-card">
+                            <div class="metric-header">
+                                <h3>Today's Sales</h3>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <line x1="12" y1="2" x2="12" y2="22"></line>
+                                    <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                                </svg>
+                            </div>
+                            <div class="metric-value" id="todaySales">₱0.00</div>
+                            <p class="metric-label">Transaction total</p>
+                        </div>
+                    </div>
+
+                    <!-- Charts Section -->
+                    <div class="charts-row">
+                        <div class="chart-card">
+                            <h3>Inventory by Category</h3>
+                            <canvas id="categoryChart"></canvas>
+                        </div>
+                        <div class="chart-card">
+                            <h3>Recent Transactions</h3>
+                            <div id="recentTransactions" class="transaction-list">
+                                <!-- Will be populated by JS -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Alerts Section -->
+                    <div class="alerts-section">
+                        <div class="section-header">
+                            <h3>System Alerts</h3>
+                            <a href="#alerts" class="view-all">View All</a>
+                        </div>
+                        <div id="dashboardAlerts" class="alerts-list">
+                            <!-- Will be populated by JS -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Inventory Page -->
+            <section id="inventory-page" class="page">
+                <div class="inventory-header">
+                    <h2>Inventory Management</h2>
+                    <div class="inventory-actions">
+                        <button class="btn-primary" id="addItemBtn">+ Add Item</button>
+                        <button class="btn-secondary" id="importBtn">Import</button>
+                        <button class="btn-secondary" id="exportBtn">Export</button>
+                    </div>
+                </div>
+
+                <div class="filters-section">
+                    <input type="text" id="searchItems" placeholder="Search items..." class="filter-input">
+                    <select id="categoryFilter" class="filter-select">
+                        <option value="">All Categories</option>
+                    </select>
+                    <select id="supplierFilter" class="filter-select">
+                        <option value="">All Suppliers</option>
+                    </select>
+                    <select id="stockFilter" class="filter-select">
+                        <option value="">Stock Status</option>
+                        <option value="low">Low Stock</option>
+                        <option value="normal">Normal</option>
+                        <option value="high">High</option>
+                    </select>
+                </div>
+
+                <div id="inventoryTable" class="table-container">
+                    <!-- Will be populated by JS -->
+                </div>
+            </section>
+
+            <!-- POS Terminal Page -->
+            <section id="pos-page" class="page">
+                <div class="pos-header-bar">
+                    <div>
+                        <h2>POS Terminal</h2>
+                        <p>Fast checkout workspace with live cart, receipt, and stock visibility.</p>
+                    </div>
+                </div>
+
+                <div class="pos-container">
+                    <div class="pos-main">
+                        <div class="pos-products">
+                            <h3>Select Products</h3>
+                            <div class="product-grid" id="posProductGrid">
+                                <!-- Will be populated by JS -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <aside class="pos-sidebar">
+                        <div class="pos-cart">
+                            <h3>Sale Order</h3>
+                            <div class="cart-items" id="cartItems">
+                                <!-- Will be populated by JS -->
+                            </div>
+                            <div class="cart-summary">
+                                <div class="summary-row">
+                                    <span>Subtotal:</span>
+                                    <span id="subtotal">₱0.00</span>
+                                </div>
+                                <div class="summary-row">
+                                    <span>Discount:</span>
+                                    <input type="number" id="discountAmount" value="0" placeholder="0.00" class="summary-input">
+                                </div>
+                                <div class="summary-row">
+                                    <span>Tax (12%):</span>
+                                    <span id="taxAmount">₱0.00</span>
+                                </div>
+                                <div class="summary-row total">
+                                    <span>Total:</span>
+                                    <span id="totalAmount">₱0.00</span>
+                                </div>
+                            </div>
+                            <div class="cart-actions">
+                                <button class="btn-secondary" id="clearCartBtn">Clear</button>
+                                <button class="btn-primary" id="checkoutBtn">Checkout</button>
+                            </div>
+                        </div>
+
+                        <div class="pos-receipt" id="receipt" style="display: none;">
+                            <div class="receipt-header">
+                                <h4>InvenTrack POS</h4>
+                                <p>Receipt</p>
+                            </div>
+                            <div id="receiptContent">
+                                <!-- Will be populated -->
+                            </div>
+                        </div>
+                    </aside>
+                </div>
+            </section>
+
+            <!-- Suppliers Page -->
+            <section id="suppliers-page" class="page">
+                <div class="suppliers-header">
+                    <h2>Supplier Management</h2>
+                    <button class="btn-primary" id="addSupplierBtn">+ Add Supplier</button>
+                </div>
+
+                <div id="suppliersList" class="suppliers-grid">
+                    <!-- Will be populated by JS -->
+                </div>
+            </section>
+
+            <!-- Payments Page -->
+            <section id="payments-page" class="page">
+                <div class="payments-header">
+                    <h2>Payment Terms & History</h2>
+                </div>
+
+                <div class="payments-tabs">
+                    <button class="tab-btn active" data-tab="payment-terms">Payment Terms</button>
+                    <button class="tab-btn" data-tab="payment-history">Payment History</button>
+                </div>
+
+                <div id="payment-terms" class="tab-content active">
+                    <button class="btn-primary" id="addTermBtn">+ Add Payment Term</button>
+                    <div id="paymentTermsList" class="terms-list">
+                        <!-- Will be populated by JS -->
+                    </div>
+                </div>
+
+                <div id="payment-history" class="tab-content">
+                    <div id="paymentHistoryList" class="history-list">
+                        <!-- Will be populated by JS -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Reports Page -->
+            <section id="reports-page" class="page">
+                <div class="reports-header">
+                    <h2>Reports & Analytics</h2>
+                    <div class="report-filters">
+                        <input type="date" id="reportStartDate" class="filter-input">
+                        <input type="date" id="reportEndDate" class="filter-input">
+                        <button class="btn-secondary" id="generateReportBtn">Generate Report</button>
+                    </div>
+                </div>
+
+                <div class="reports-grid">
+                    <div class="report-section">
+                        <h3>Sales Report</h3>
+                        <div id="salesReport" class="report-content">
+                            <!-- Will be populated by JS -->
+                        </div>
+                    </div>
+                    <div class="report-section">
+                        <h3>Inventory Turnover</h3>
+                        <div id="turnoverReport" class="report-content">
+                            <!-- Will be populated by JS -->
+                        </div>
+                    </div>
+                    <div class="report-section">
+                        <h3>Top Products</h3>
+                        <div id="topProductsReport" class="report-content">
+                            <!-- Will be populated by JS -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Alerts Page -->
+            <section id="alerts-page" class="page">
+                <div class="alerts-header">
+                    <h2>System Alerts</h2>
+                    <div class="alert-filters">
+                        <select id="alertTypeFilter" class="filter-select">
+                            <option value="">All Types</option>
+                            <option value="out-of-stock">Out of Stock</option>
+                            <option value="low-stock">Low Stock</option>
+                            <option value="expiry">Expiry Warning</option>
+                            <option value="payment">Payment Due</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="alertsList" class="full-alerts-list">
+                    <!-- Will be populated by JS -->
+                </div>
+            </section>
+
+            <!-- Settings Page -->
+            <section id="settings-page" class="page">
+                <div class="settings-header">
+                    <h2>Settings</h2>
+                </div>
+
+                <div class="settings-grid">
+                    <div class="settings-section">
+                        <h3>General Settings</h3>
+                        <div class="setting-item">
+                            <label>Business Name</label>
+                            <input type="text" id="businessName" placeholder="Your business name">
+                        </div>
+                        <div class="setting-item">
+                            <label>Tax Rate (%)</label>
+                            <input type="number" id="taxRate" value="12" min="0" max="100">
+                        </div>
+                        <div class="setting-item">
+                            <label>Currency</label>
+                            <select id="currencySelect">
+                                <option value="PHP">Philippine Peso (₱)</option>
+                                <option value="USD">US Dollar ($)</option>
+                                <option value="EUR">Euro (€)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="settings-section">
+                        <h3>Alerts Configuration</h3>
+                        <div class="setting-item">
+                            <label>Low Stock Threshold</label>
+                            <input type="number" id="lowStockThreshold" value="10" min="1">
+                        </div>
+                        <div class="setting-item">
+                            <label>Expiry Warning Days</label>
+                            <input type="number" id="expiryWarningDays" value="30" min="1">
+                        </div>
+                    </div>
+
+                    <div class="settings-section">
+                        <h3>Data Management</h3>
+                        <button class="btn-secondary" id="exportDataBtn">Export All Data</button>
+                        <button class="btn-secondary" id="backupDataBtn">Backup Data</button>
+                        <button class="btn-danger" id="resetDataBtn">Reset System</button>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Modals -->
+    <div id="modalOverlay" class="modal-overlay"></div>
+
+    <!-- Add/Edit Item Modal -->
+    <div id="itemModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="itemModalTitle">Add New Item</h2>
+                <button class="modal-close">&times;</button>
+            </div>
+            <form id="itemForm" class="modal-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Item Name *</label>
+                        <input type="text" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>SKU *</label>
+                        <input type="text" name="sku" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Category *</label>
+                        <input type="text" name="category" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Supplier</label>
+                        <select name="supplierId">
+                            <option value="">Select Supplier</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Unit Price (₱) *</label>
+                        <input type="number" name="unitPrice" step="0.01" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Quantity *</label>
+                        <input type="number" name="quantity" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Lot Number</label>
+                        <input type="text" name="lotNumber">
+                    </div>
+                    <div class="form-group">
+                        <label>Expiry Date</label>
+                        <input type="date" name="expiryDate">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group full-width">
+                        <label>Description</label>
+                        <textarea name="description" rows="3"></textarea>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn-secondary modal-cancel">Cancel</button>
+                    <button type="submit" class="btn-primary">Save Item</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Supplier Modal -->
+    <div id="supplierModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add New Supplier</h2>
+                <button class="modal-close">&times;</button>
+            </div>
+            <form id="supplierForm" class="modal-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Supplier Name *</label>
+                        <input type="text" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Contact Person</label>
+                        <input type="text" name="contactPerson">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" name="email">
+                    </div>
+                    <div class="form-group">
+                        <label>Phone</label>
+                        <input type="tel" name="phone">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group full-width">
+                        <label>Address</label>
+                        <textarea name="address" rows="3"></textarea>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn-secondary modal-cancel">Cancel</button>
+                    <button type="submit" class="btn-primary">Save Supplier</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Payment Term Modal -->
+    <div id="paymentTermModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add Payment Term</h2>
+                <button class="modal-close">&times;</button>
+            </div>
+            <form id="paymentTermForm" class="modal-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Term Name *</label>
+                        <input type="text" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Description</label>
+                        <input type="text" name="description">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Payment Days</label>
+                        <input type="number" name="paymentDays" value="30">
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn-secondary modal-cancel">Cancel</button>
+                    <button type="submit" class="btn-primary">Save Term</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script src="js/inventory.js"></script>
+    <script src="js/pos.js"></script>
+    <script src="js/suppliers.js"></script>
+    <script src="js/payments.js"></script>
+    <script src="js/reports.js"></script>
+    <script src="js/alerts.js"></script>
+</body>
+</html>
